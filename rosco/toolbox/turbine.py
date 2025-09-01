@@ -643,7 +643,7 @@ class RotorPerformance():
         performance_fine = interpolate.interpn([TSR_initial[TSR_search_range], pitch_initial_rad[pitch_search_range]], \
                                                self.performance_table[TSR_search_range, :][:, pitch_search_range], \
                                                np.array([TSR_fine_mesh, pitch_fine_mesh]).T, \
-                                               bounds_error='False', method='cubic') # Cubic spline interpolation over finer mesh data
+                                               bounds_error='False', method='cubic').T # Cubic spline interpolation over finer mesh data
 
         # Save optimal performance, TSR, and pitch
         self.performance_opt = np.max(performance_fine) # Maximal Cx on fine grid
